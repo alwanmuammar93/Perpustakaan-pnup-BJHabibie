@@ -1,0 +1,43 @@
+# ============================================================
+#  .htaccess — Perpustakaan PNUP
+#  Kompatibel dengan InfinityFree (Apache)
+# ============================================================
+
+Options -Indexes
+Options -MultiViews
+
+# Aktifkan RewriteEngine
+RewriteEngine On
+RewriteBase /
+
+# Redirect semua ke HTTPS jika tersedia
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Izinkan akses ke file statis
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# CORS headers untuk API
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type"
+</IfModule>
+
+# Sembunyikan error PHP di production
+php_flag display_errors off
+php_flag log_errors on
+
+# Charset default
+AddDefaultCharset UTF-8
+
+# Cache aset statis
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+</IfModule>

@@ -1,0 +1,23 @@
+# ============================================================
+#  .gitignore — Perpustakaan PNUP
+# ============================================================
+
+# Kredensial & config lokal (WAJIB tidak masuk GitHub)
+htdocs/includes/config.local.php
+
+# Data sensitif
+htdocs/data/api_keys.json
+htdocs/data/tokens.json
+htdocs/tokens.json
+
+# Cache & file sementara
+htdocs/__pycache__/
+*.pyc
+*.log
+*.tmp
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
